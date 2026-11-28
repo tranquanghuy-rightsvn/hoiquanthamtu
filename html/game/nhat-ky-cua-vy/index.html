@@ -55,7 +55,7 @@
 <div id="help"><span class="h-pc">Di chuyển: W A S D hoặc phím mũi tên. Nhìn quanh: giữ chuột và kéo. Tương tác: click vào đồ vật. Chọn món đồ để cầm trên tay: click ô ở góc dưới hoặc phím 1, 2, 3 (phím G cho súng). Mở sổ “Viết cho Vỹ”: phím N.</span><span class="h-touch">Di chuyển: giữ các nút mũi tên ở góc phải. Nhìn quanh: giữ các nút ở góc trái (↺ ↻ xoay, ⤒ ⤓ nhìn lên xuống). Tương tác: chạm vào đồ vật. Chọn món đồ để cầm: chạm ô ở góc dưới.</span></div>
 <div id="intro" class="modal">
   <h1>Nhật Ký Của Vỹ</h1>
-  <p>Phòng thẩm vấn</p>
+  <p>Day 1</p>
   <p>Bạn tỉnh dậy trong một căn phòng khóa kín. Bạn không nhớ mình là ai. Hãy lục soát mọi thứ và tìm cách mở cửa.</p>
   <button class="go" id="start">Mở mắt</button>
 </div>
@@ -106,10 +106,9 @@
 <div id="help"><span class="h-pc">Di chuyển: W A S D hoặc phím mũi tên. Nhìn quanh: giữ chuột và kéo. Tương tác: click vào đồ vật. Ghép ảnh: kéo mảnh ảnh từ ô đồ thả lên khung ảnh, bấm vào mảnh trên khung để nhấc ra. Mở sổ “Viết cho Vỹ”: phím N.</span><span class="h-touch">Di chuyển: giữ các nút mũi tên ở góc phải. Nhìn quanh: giữ các nút ở góc trái (↺ ↻ xoay, ⤒ ⤓ nhìn lên xuống). Tương tác: chạm vào đồ vật. Ghép ảnh: kéo mảnh ảnh từ ô ở góc dưới thả lên khung ảnh, chạm vào mảnh trên khung để nhấc ra.</span></div>
 <div id="intro" class="modal">
   <h1>Nhật Ký Của Vỹ</h1>
-  <p>Phòng điều tra</p>
+  <p>Day 2</p>
   <p>Bạn lại tỉnh dậy, ở một căn phòng khác. Cánh cửa vẫn khóa. Cuốn sổ vẫn nằm trong túi áo.</p>
   <button class="go" id="start">Mở mắt</button>
-  <button class="alt" data-room="1">Chơi lại từ đầu</button>
 </div>
 
 
@@ -143,10 +142,9 @@
 <div id="help"><span class="h-pc">Di chuyển: W A S D hoặc phím mũi tên. Nhìn quanh: giữ chuột và kéo. Tương tác: click vào đồ vật. Chọn món đồ để cầm trên tay: click ô ở góc dưới hoặc phím 1, 2, 3, 4. Mở sổ “Viết cho Vỹ”: phím N.</span><span class="h-touch">Di chuyển: giữ các nút mũi tên ở góc phải. Nhìn quanh: giữ các nút ở góc trái (↺ ↻ xoay, ⤒ ⤓ nhìn lên xuống). Tương tác: chạm vào đồ vật. Chọn món đồ để cầm: chạm ô ở góc dưới.</span></div>
 <div id="intro" class="modal">
   <h1>Nhật Ký Của Vỹ</h1>
-  <p>Phòng bệnh án</p>
+  <p>Day 3</p>
   <p>Bạn lại tỉnh dậy, ở một căn phòng khác. Cánh cửa vẫn khóa. Cuốn sổ vẫn nằm trong túi áo.</p>
   <button class="go" id="start">Mở mắt</button>
-  <button class="alt" data-room="1">Chơi lại từ đầu</button>
 </div>
 
 <div id="ringp" class="modal" hidden>
@@ -190,8 +188,7 @@
 <div id="end" class="modal" hidden>
   <p>Hành lang lại dẫn về một chiếc giường. Mắt bạn díp lại.</p>
   <p class="note">Trang sổ bị xé. Chiếc radio. Phải nhớ.</p>
-  <button class="go" id="again" data-room="1">Chơi lại từ đầu</button>
-  <a class="alt" href="/game/">Về sảnh game</a>
+  <a class="go" href="/game/" data-reset>Về sảnh game</a>
 </div>
 </template>
 
@@ -201,7 +198,7 @@
 <script>
 /* One game, three rooms in a row. The page remembers (for this tab) which room the player has reached,
    lays out that room's panels from its template and loads that room's script.
-   Finishing a room, or choosing to start over, stores the next room and reloads the page. */
+   Finishing a room stores the next room and reloads the page; leaving after the last room clears it. */
 (function(){
   var KEY = 'nkv-room', SCRIPTS = ['/assets/nhat-ky-cua-vy.js', '/assets/nhat-ky-cua-vy-2.js', '/assets/nhat-ky-cua-vy-3.js'];
   var n = 1;
@@ -210,6 +207,7 @@
   var err = document.getElementById('err');
   err.parentNode.insertBefore(document.getElementById('room' + n).content.cloneNode(true), err);
   document.addEventListener('click', function(e){
+    if (e.target.closest('[data-reset]')) { try { sessionStorage.removeItem(KEY); } catch (x) {} return; }
     var b = e.target.closest('[data-room]');
     if (!b) return;
     e.preventDefault(); e.stopPropagation();

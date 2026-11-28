@@ -1051,7 +1051,7 @@ async function win(){
   sub.textContent = '';
   $('end').hidden = false;
 }
-$('again').onclick = () => { try { location.reload(); } catch (e) {} };
+if ($('again')) $('again').onclick = () => { try { location.reload(); } catch (e) {} };
 
 /* ---------- Start ---------- */
 $('start').onclick = async () => {
