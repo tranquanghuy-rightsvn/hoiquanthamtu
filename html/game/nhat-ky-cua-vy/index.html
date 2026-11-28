@@ -44,7 +44,6 @@
 <div id="vig"></div>
 <div id="fade"></div>
 <div id="flash"></div>
-<div id="help"><span class="h-pc">Di chuyển: W A S D hoặc phím mũi tên. Nhìn quanh: giữ chuột và kéo. Tương tác: click vào đồ vật. Chọn món đồ để cầm trên tay: click ô ở góc dưới hoặc phím 1, 2, 3 (phím G cho súng). Mở sổ “Viết cho Vỹ”: phím N.</span><span class="h-touch">Di chuyển: giữ các nút mũi tên ở góc phải. Nhìn quanh: giữ các nút ở góc trái (↺ ↻ xoay, ⤒ ⤓ nhìn lên xuống). Tương tác: chạm vào đồ vật. Chọn món đồ để cầm: chạm ô ở góc dưới.</span></div>
 <div id="look" class="pad" aria-label="Nút xoay góc nhìn"><button type="button" class="u" data-k="LookU" aria-label="Nhìn lên">⤒</button><button type="button" class="l" data-k="TurnL" aria-label="Xoay trái">↺</button><button type="button" class="r" data-k="TurnR" aria-label="Xoay phải">↻</button><button type="button" class="d" data-k="LookD" aria-label="Nhìn xuống">⤓</button></div>
 <div id="move" class="pad" aria-label="Nút di chuyển"><button type="button" class="u" data-k="ArrowUp" aria-label="Đi tới">▲</button><button type="button" class="l" data-k="ArrowLeft" aria-label="Sang trái">◀</button><button type="button" class="r" data-k="ArrowRight" aria-label="Sang phải">▶</button><button type="button" class="d" data-k="ArrowDown" aria-label="Lùi lại">▼</button></div>
 <div id="inv" aria-label="Đồ đang mang"></div>
@@ -52,9 +51,11 @@
 <div id="sub" aria-live="polite"></div>
 <button type="button" id="next" hidden>Tiếp ›</button>
 
+<template id="room1">
+<div id="help"><span class="h-pc">Di chuyển: W A S D hoặc phím mũi tên. Nhìn quanh: giữ chuột và kéo. Tương tác: click vào đồ vật. Chọn món đồ để cầm trên tay: click ô ở góc dưới hoặc phím 1, 2, 3 (phím G cho súng). Mở sổ “Viết cho Vỹ”: phím N.</span><span class="h-touch">Di chuyển: giữ các nút mũi tên ở góc phải. Nhìn quanh: giữ các nút ở góc trái (↺ ↻ xoay, ⤒ ⤓ nhìn lên xuống). Tương tác: chạm vào đồ vật. Chọn món đồ để cầm: chạm ô ở góc dưới.</span></div>
 <div id="intro" class="modal">
   <h1>Nhật Ký Của Vỹ</h1>
-  <p>Màn 1: Phòng thẩm vấn</p>
+  <p>Phòng thẩm vấn</p>
   <p>Bạn tỉnh dậy trong một căn phòng khóa kín. Bạn không nhớ mình là ai. Hãy lục soát mọi thứ và tìm cách mở cửa.</p>
   <button class="go" id="start">Mở mắt</button>
 </div>
@@ -96,15 +97,128 @@
 </div>
 
 <div id="end" class="modal" hidden>
-  <h1>Hết màn 1</h1>
   <p>Cuối hành lang là một chiếc giường. Cơn buồn ngủ ập đến.</p>
   <p class="note">Số hiệu 0371. Kẻ tên J đã bắn mình. Phải nhớ.</p>
-  <button class="go" id="again">Chơi lại màn 1</button>
+  <button class="go" id="again" data-room="2">Tiếp tục</button>
 </div>
+</template>
+<template id="room2">
+<div id="help"><span class="h-pc">Di chuyển: W A S D hoặc phím mũi tên. Nhìn quanh: giữ chuột và kéo. Tương tác: click vào đồ vật. Ghép ảnh: kéo mảnh ảnh từ ô đồ thả lên khung ảnh, bấm vào mảnh trên khung để nhấc ra. Mở sổ “Viết cho Vỹ”: phím N.</span><span class="h-touch">Di chuyển: giữ các nút mũi tên ở góc phải. Nhìn quanh: giữ các nút ở góc trái (↺ ↻ xoay, ⤒ ⤓ nhìn lên xuống). Tương tác: chạm vào đồ vật. Ghép ảnh: kéo mảnh ảnh từ ô ở góc dưới thả lên khung ảnh, chạm vào mảnh trên khung để nhấc ra.</span></div>
+<div id="intro" class="modal">
+  <h1>Nhật Ký Của Vỹ</h1>
+  <p>Phòng điều tra</p>
+  <p>Bạn lại tỉnh dậy, ở một căn phòng khác. Cánh cửa vẫn khóa. Cuốn sổ vẫn nằm trong túi áo.</p>
+  <button class="go" id="start">Mở mắt</button>
+  <button class="alt" data-room="1">Chơi lại từ đầu</button>
+</div>
+
+
+<div id="pad" class="modal" hidden>
+  <div>
+    <div class="box" id="padBox">
+      <div class="lcd long" id="lcd"></div>
+      <div class="keys" id="keys"></div>
+    </div>
+    <button class="close" id="padClose">Rời bảng mã</button>
+  </div>
+</div>
+
+<div id="diary" class="modal" hidden>
+  <div class="wrap">
+    <button class="cover" id="diaryCover" aria-label="Mở cuốn sổ Viết cho Vỹ">Viết cho Vỹ</button>
+    <div class="page" id="diaryPage" hidden>
+      <textarea id="diaryText" rows="9" aria-label="Trang sổ trống"></textarea>
+    </div>
+    <button class="close" id="diaryClose">Cất sổ</button>
+  </div>
+</div>
+
+<div id="end" class="modal" hidden>
+  <p>Hành lang lại dẫn về một chiếc giường. Mắt bạn díp lại.</p>
+  <p class="note">Tấm ảnh bị xé. 31-01-2022. Phải nhớ.</p>
+  <button class="go" id="again" data-room="3">Tiếp tục</button>
+</div>
+</template>
+<template id="room3">
+<div id="help"><span class="h-pc">Di chuyển: W A S D hoặc phím mũi tên. Nhìn quanh: giữ chuột và kéo. Tương tác: click vào đồ vật. Chọn món đồ để cầm trên tay: click ô ở góc dưới hoặc phím 1, 2, 3, 4. Mở sổ “Viết cho Vỹ”: phím N.</span><span class="h-touch">Di chuyển: giữ các nút mũi tên ở góc phải. Nhìn quanh: giữ các nút ở góc trái (↺ ↻ xoay, ⤒ ⤓ nhìn lên xuống). Tương tác: chạm vào đồ vật. Chọn món đồ để cầm: chạm ô ở góc dưới.</span></div>
+<div id="intro" class="modal">
+  <h1>Nhật Ký Của Vỹ</h1>
+  <p>Phòng bệnh án</p>
+  <p>Bạn lại tỉnh dậy, ở một căn phòng khác. Cánh cửa vẫn khóa. Cuốn sổ vẫn nằm trong túi áo.</p>
+  <button class="go" id="start">Mở mắt</button>
+  <button class="alt" data-room="1">Chơi lại từ đầu</button>
+</div>
+
+<div id="ringp" class="modal" hidden>
+  <div class="wrap">
+    <p>Nắp hộp bị khóa bằng ba vòng xoay. Click vào vòng nào thì vòng đó xoay một nấc.</p>
+    <svg id="ringSvg" viewBox="0 0 300 300" role="group" aria-label="Khóa ba vòng xoay trên hộp đồ nghề"></svg>
+    <div id="ringMsg"></div>
+    <button class="close" id="ringClose">Đặt hộp xuống</button>
+  </div>
+</div>
+
+<div id="filep" class="modal" hidden>
+  <div class="wrap">
+    <div class="sheet">
+      <h2>Hồ sơ bệnh án</h2>
+      <dl>
+        <dt>Bệnh nhân</dt><dd>Phạm Quang Vỹ</dd>
+        <dt>Giới tính</dt><dd>Nam</dd>
+        <dt>Nghề nghiệp</dt><dd>Thanh tra cảnh sát</dd>
+        <dt>Chẩn đoán</dt><dd>Chấn thương vỏ não do đạn bắn, vùng thái dương trái</dd>
+        <dt>Tình trạng</dt><dd>Mất ký ức tạm thời</dd>
+        <dt>Điều trị</dt><dd>Theo dõi.</dd>
+      </dl>
+    </div>
+    <button class="close" id="fileClose">Đặt xuống</button>
+  </div>
+</div>
+
+<div id="diary" class="modal" hidden>
+  <div class="wrap">
+    <button class="cover" id="diaryCover" aria-label="Mở cuốn sổ Viết cho Vỹ">Viết cho Vỹ</button>
+    <div class="page torn" id="diaryPage" hidden>
+      <svg class="stub" aria-hidden="true" viewBox="0 0 124 760" preserveAspectRatio="xMinYMin slice"><defs><filter id="tearF" x="-10%" y="-2%" width="130%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="tearS" x="-10%" y="-2%" width="150%" height="104%"><feDropShadow dx="2.5" dy="1" stdDeviation="2" flood-color="#000" flood-opacity=".55"/></filter><clipPath id="tearC0"><path d="M0 0 L56.0 0.0 L60.2 7.2 L61.1 14.5 L62.4 19.3 L34.7 29.5 L36.7 33.5 L41.3 37.0 L37.9 46.0 L33.5 49.3 L30.0 54.2 L33.4 61.5 L33.4 69.3 L31.2 78.3 L34.6 90.3 L31.9 99.7 L42.0 105.4 L40.8 112.2 L35.8 123.8 L35.5 128.8 L31.3 140.7 L30.0 149.4 L34.6 153.4 L33.8 163.2 L42.4 167.3 L41.9 172.1 L38.2 177.0 L36.6 185.8 L41.3 190.9 L45.1 201.2 L48.7 206.2 L45.4 215.1 L48.2 220.2 L43.9 226.3 L41.3 230.3 L40.9 238.7 L41.6 250.4 L71.0 261.2 L68.5 272.4 L72.9 277.3 L76.7 282.2 L72.8 290.7 L70.1 294.3 L73.4 303.7 L70.1 312.1 L33.6 321.6 L34.7 329.8 L31.7 335.4 L31.2 338.8 L73.8 342.5 L73.7 350.7 L75.3 361.8 L71.7 371.1 L44.2 374.6 L39.4 383.9 L41.7 392.7 L37.5 398.7 L41.5 406.8 L44.4 416.4 L46.3 427.7 L45.4 438.8 L46.2 449.0 L47.0 457.7 L40.0 466.2 L42.3 478.2 L43.1 484.8 L38.9 491.9 L39.4 501.7 L78.1 509.1 L82.0 516.7 L34.7 522.1 L71.2 531.3 L70.6 542.5 L72.3 553.5 L75.3 558.5 L74.2 569.7 L70.5 578.0 L74.0 585.6 L71.8 595.1 L69.6 599.8 L70.8 604.8 L74.2 612.4 L70.0 624.2 L65.4 627.7 L63.5 637.1 L32.1 647.3 L42.9 654.5 L69.6 659.8 L70.9 668.5 L75.5 677.5 L75.2 686.7 L37.4 691.5 L72.5 701.0 L72.7 707.2 L71.7 715.8 L67.6 726.0 L63.9 737.4 L68.0 744.6 L71.7 751.1 L71.4 760.0 L0 760 Z"/></clipPath></defs><g filter="url(#tearS)"><g filter="url(#tearF)"><path d="M0 0 L56.0 0.0 L60.2 7.2 L61.1 14.5 L62.4 19.3 L34.7 29.5 L36.7 33.5 L41.3 37.0 L37.9 46.0 L33.5 49.3 L30.0 54.2 L33.4 61.5 L33.4 69.3 L31.2 78.3 L34.6 90.3 L31.9 99.7 L42.0 105.4 L40.8 112.2 L35.8 123.8 L35.5 128.8 L31.3 140.7 L30.0 149.4 L34.6 153.4 L33.8 163.2 L42.4 167.3 L41.9 172.1 L38.2 177.0 L36.6 185.8 L41.3 190.9 L45.1 201.2 L48.7 206.2 L45.4 215.1 L48.2 220.2 L43.9 226.3 L41.3 230.3 L40.9 238.7 L41.6 250.4 L71.0 261.2 L68.5 272.4 L72.9 277.3 L76.7 282.2 L72.8 290.7 L70.1 294.3 L73.4 303.7 L70.1 312.1 L33.6 321.6 L34.7 329.8 L31.7 335.4 L31.2 338.8 L73.8 342.5 L73.7 350.7 L75.3 361.8 L71.7 371.1 L44.2 374.6 L39.4 383.9 L41.7 392.7 L37.5 398.7 L41.5 406.8 L44.4 416.4 L46.3 427.7 L45.4 438.8 L46.2 449.0 L47.0 457.7 L40.0 466.2 L42.3 478.2 L43.1 484.8 L38.9 491.9 L39.4 501.7 L78.1 509.1 L82.0 516.7 L34.7 522.1 L71.2 531.3 L70.6 542.5 L72.3 553.5 L75.3 558.5 L74.2 569.7 L70.5 578.0 L74.0 585.6 L71.8 595.1 L69.6 599.8 L70.8 604.8 L74.2 612.4 L70.0 624.2 L65.4 627.7 L63.5 637.1 L32.1 647.3 L42.9 654.5 L69.6 659.8 L70.9 668.5 L75.5 677.5 L75.2 686.7 L37.4 691.5 L72.5 701.0 L72.7 707.2 L71.7 715.8 L67.6 726.0 L63.9 737.4 L68.0 744.6 L71.7 751.1 L71.4 760.0 L0 760 Z" fill="#ddd3b8"/><g clip-path="url(#tearC0)"><path d="M0 65 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 101 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 137 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 173 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 209 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 245 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 281 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 317 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 353 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 389 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 425 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 461 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 497 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 533 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 569 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 605 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 641 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 677 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 713 H124" stroke="#aab5bd" stroke-width="1"/><path d="M0 749 H124" stroke="#aab5bd" stroke-width="1"/><path d="M40.5 0 V760" stroke="#d98b84" stroke-width="1"/></g><path d="M56.0 0.0 L60.2 7.2 L61.1 14.5 L62.4 19.3 L34.7 29.5 L36.7 33.5 L41.3 37.0 L37.9 46.0 L33.5 49.3 L30.0 54.2 L33.4 61.5 L33.4 69.3 L31.2 78.3 L34.6 90.3 L31.9 99.7 L42.0 105.4 L40.8 112.2 L35.8 123.8 L35.5 128.8 L31.3 140.7 L30.0 149.4 L34.6 153.4 L33.8 163.2 L42.4 167.3 L41.9 172.1 L38.2 177.0 L36.6 185.8 L41.3 190.9 L45.1 201.2 L48.7 206.2 L45.4 215.1 L48.2 220.2 L43.9 226.3 L41.3 230.3 L40.9 238.7 L41.6 250.4 L71.0 261.2 L68.5 272.4 L72.9 277.3 L76.7 282.2 L72.8 290.7 L70.1 294.3 L73.4 303.7 L70.1 312.1 L33.6 321.6 L34.7 329.8 L31.7 335.4 L31.2 338.8 L73.8 342.5 L73.7 350.7 L75.3 361.8 L71.7 371.1 L44.2 374.6 L39.4 383.9 L41.7 392.7 L37.5 398.7 L41.5 406.8 L44.4 416.4 L46.3 427.7 L45.4 438.8 L46.2 449.0 L47.0 457.7 L40.0 466.2 L42.3 478.2 L43.1 484.8 L38.9 491.9 L39.4 501.7 L78.1 509.1 L82.0 516.7 L34.7 522.1 L71.2 531.3 L70.6 542.5 L72.3 553.5 L75.3 558.5 L74.2 569.7 L70.5 578.0 L74.0 585.6 L71.8 595.1 L69.6 599.8 L70.8 604.8 L74.2 612.4 L70.0 624.2 L65.4 627.7 L63.5 637.1 L32.1 647.3 L42.9 654.5 L69.6 659.8 L70.9 668.5 L75.5 677.5 L75.2 686.7 L37.4 691.5 L72.5 701.0 L72.7 707.2 L71.7 715.8 L67.6 726.0 L63.9 737.4 L68.0 744.6 L71.7 751.1 L71.4 760.0" fill="none" stroke="#fbf8ee" stroke-width="2.2" stroke-linejoin="round"/><path d="M56.0 0.0 L60.2 7.2 L61.1 14.5 L62.4 19.3 L34.7 29.5 L36.7 33.5 L41.3 37.0 L37.9 46.0 L33.5 49.3 L30.0 54.2 L33.4 61.5 L33.4 69.3 L31.2 78.3 L34.6 90.3 L31.9 99.7 L42.0 105.4 L40.8 112.2 L35.8 123.8 L35.5 128.8 L31.3 140.7 L30.0 149.4 L34.6 153.4 L33.8 163.2 L42.4 167.3 L41.9 172.1 L38.2 177.0 L36.6 185.8 L41.3 190.9 L45.1 201.2 L48.7 206.2 L45.4 215.1 L48.2 220.2 L43.9 226.3 L41.3 230.3 L40.9 238.7 L41.6 250.4 L71.0 261.2 L68.5 272.4 L72.9 277.3 L76.7 282.2 L72.8 290.7 L70.1 294.3 L73.4 303.7 L70.1 312.1 L33.6 321.6 L34.7 329.8 L31.7 335.4 L31.2 338.8 L73.8 342.5 L73.7 350.7 L75.3 361.8 L71.7 371.1 L44.2 374.6 L39.4 383.9 L41.7 392.7 L37.5 398.7 L41.5 406.8 L44.4 416.4 L46.3 427.7 L45.4 438.8 L46.2 449.0 L47.0 457.7 L40.0 466.2 L42.3 478.2 L43.1 484.8 L38.9 491.9 L39.4 501.7 L78.1 509.1 L82.0 516.7 L34.7 522.1 L71.2 531.3 L70.6 542.5 L72.3 553.5 L75.3 558.5 L74.2 569.7 L70.5 578.0 L74.0 585.6 L71.8 595.1 L69.6 599.8 L70.8 604.8 L74.2 612.4 L70.0 624.2 L65.4 627.7 L63.5 637.1 L32.1 647.3 L42.9 654.5 L69.6 659.8 L70.9 668.5 L75.5 677.5 L75.2 686.7 L37.4 691.5 L72.5 701.0 L72.7 707.2 L71.7 715.8 L67.6 726.0 L63.9 737.4 L68.0 744.6 L71.7 751.1 L71.4 760.0" fill="none" stroke="rgba(90,75,50,.35)" stroke-width=".8" transform="translate(-2.2 0)"/></g></g><path d="M9 0 V760" stroke="rgba(60,45,25,.28)" stroke-width="1.5"/><path d="M6 40 h7" stroke="#6b5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M6 130 h7" stroke="#6b5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M6 220 h7" stroke="#6b5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M6 310 h7" stroke="#6b5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M6 400 h7" stroke="#6b5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M6 490 h7" stroke="#6b5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M6 580 h7" stroke="#6b5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M6 670 h7" stroke="#6b5a3c" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div class="scrap" aria-hidden="true"></div>
+      <textarea id="diaryText" rows="9" aria-label="Trang sổ trống, trang trước đã bị xé"></textarea>
+    </div>
+    <button class="close" id="diaryClose">Cất sổ</button>
+  </div>
+</div>
+
+<div id="end" class="modal" hidden>
+  <p>Hành lang lại dẫn về một chiếc giường. Mắt bạn díp lại.</p>
+  <p class="note">Trang sổ bị xé. Chiếc radio. Phải nhớ.</p>
+  <button class="go" id="again" data-room="1">Chơi lại từ đầu</button>
+  <a class="alt" href="/game/">Về sảnh game</a>
+</div>
+</template>
 
 <div id="err" hidden>Không tải được engine 3D. Hãy kiểm tra kết nối mạng rồi tải lại trang.</div>
 
 <script src="https://cdn.jsdelivr.net/npm/babylonjs@7.0.0/babylon.js"></script>
-<script src="/assets/nhat-ky-cua-vy.js"></script>
+<script>
+/* One game, three rooms in a row. The page remembers (for this tab) which room the player has reached,
+   lays out that room's panels from its template and loads that room's script.
+   Finishing a room, or choosing to start over, stores the next room and reloads the page. */
+(function(){
+  var KEY = 'nkv-room', SCRIPTS = ['/assets/nhat-ky-cua-vy.js', '/assets/nhat-ky-cua-vy-2.js', '/assets/nhat-ky-cua-vy-3.js'];
+  var n = 1;
+  try { n = Number(sessionStorage.getItem(KEY)) || 1; } catch (e) {}
+  if (n < 1 || n > 3) n = 1;
+  var err = document.getElementById('err');
+  err.parentNode.insertBefore(document.getElementById('room' + n).content.cloneNode(true), err);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-room]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    try { sessionStorage.setItem(KEY, b.getAttribute('data-room')); } catch (x) {}
+    document.getElementById('fade').style.opacity = '1';
+    location.reload();
+  }, true);
+  var s = document.createElement('script'); s.src = SCRIPTS[n - 1]; document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>

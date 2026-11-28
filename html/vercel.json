@@ -1,6 +1,10 @@
 {
   "redirects": [
     { "source": "/blog-ga", "destination": "/blog/", "permanent": true },
-    { "source": "/blog-ga/:path*", "destination": "/blog/:path*", "permanent": true }
+    { "source": "/blog-ga/:path*", "destination": "/blog/:path*", "permanent": true },
+    { "source": "/game/nhat-ky-cua-vy/man-2", "destination": "/game/nhat-ky-cua-vy/", "permanent": true },
+    { "source": "/game/nhat-ky-cua-vy/man-2/", "destination": "/game/nhat-ky-cua-vy/", "permanent": true },
+    { "source": "/game/nhat-ky-cua-vy/man-3", "destination": "/game/nhat-ky-cua-vy/", "permanent": true },
+    { "source": "/game/nhat-ky-cua-vy/man-3/", "destination": "/game/nhat-ky-cua-vy/", "permanent": true }
   ]
 }

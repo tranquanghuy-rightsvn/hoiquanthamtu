@@ -48,7 +48,9 @@ html/
 | `boc-soi.js` | Game Bốc Sỏi: lượt chơi, thoại và nước đi của Hiraku |
 | `doc-suy-nghi.js` | Game Đọc Suy Nghĩ: Hiraku đoán lá bài người chơi nghĩ (ảnh lá bài trong `assets/bai/`) |
 | `la-bai-boc-chay.js` | Game Lá Bài Bốc Cháy: 6 lá J, Q, K, khi úp bài cả 6 lá bị đổi sang lá cùng chữ cùng màu khác chất; Hiraku đốt 1 lá (lửa bằng mask + hạt), lật 5 lá còn lại |
-| `nhat-ky-cua-vy.js`, `nhat-ky-cua-vy.css` | Game Nhật Ký Của Vỹ (màn 1): căn phòng 3D bằng Babylon.js (tải từ CDN jsdelivr), trang toàn màn hình không dùng header chung, chỉ có nút về sảnh game |
+| `nhat-ky-cua-vy.js`, `nhat-ky-cua-vy.css` | Game Nhật Ký Của Vỹ ở `/game/nhat-ky-cua-vy/`: một game ba phòng chơi nối tiếp, căn phòng 3D bằng Babylon.js (tải từ CDN jsdelivr), trang toàn màn hình không dùng header chung, chỉ có nút về sảnh game. `nhat-ky-cua-vy.js` là phòng thẩm vấn. Trang nhớ phòng đang chơi trong `sessionStorage` (`nkv-room`), lấy giao diện riêng của phòng đó từ `<template id="roomN">` rồi nạp script của phòng; hết phòng thì lưu phòng kế tiếp và tải lại trang |
+| `nhat-ky-cua-vy-2.js` | Phòng thứ hai của Nhật Ký Của Vỹ (phòng điều tra, ghép ảnh bị xé lên khung để ra mật mã). Ảnh trong khung là `nhat-ky-cua-vy-anh-bien.jpg` |
+| `nhat-ky-cua-vy-3.js` | Phòng thứ ba của Nhật Ký Của Vỹ (phòng bệnh án) |
 | `con-mat-ngan-nam.js` | Game Con Mắt Ngàn Năm: bảng 100 số kèm ký tự cổ, con mắt đoán ký tự |
 | `tim-thoi-vang-gia.js` | Game Tìm Thỏi Vàng Giả: kéo thả thỏi vàng lên cân, máy không chọn trước thỏi giả; mỗi vòng 3 lượt theo 3 kịch bản cân cố định, xáo thứ tự |
 | `share.js` | Nút chia sẻ Facebook và copy link ở cuối các game (ảnh con mắt ở `assets/mat/`) |

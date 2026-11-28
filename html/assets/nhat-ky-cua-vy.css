@@ -20,6 +20,11 @@ body{background:#000;color:var(--fog);font-family:var(--ui);overflow:hidden}
 #inv button{display:flex;flex-direction:column;align-items:center;gap:2px;width:86px;background:rgba(20,24,27,.88);border:1px solid #57503f;color:var(--fog);padding:6px 4px 5px;border-radius:5px;font-size:12px;line-height:1.25}
 #inv button svg{width:44px;height:44px;display:block}
 #inv button small{font-size:11px;color:var(--amber);min-height:1.25em}
+#inv button.drag{opacity:.45}
+#inv.many button{width:60px;font-size:11px}#inv.many button svg{width:34px;height:34px}
+#inv.lots button{width:50px;padding:4px 3px}#inv.lots button svg{width:30px;height:30px}#inv.lots button span{display:none}
+#invGhost{position:fixed;z-index:9;width:60px;height:60px;margin:-30px 0 0 -30px;padding:6px;background:rgba(58,46,22,.92);border:1px solid var(--amber);border-radius:5px;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+#invGhost svg{width:100%;height:100%;display:block}
 #inv button.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset;background:rgba(58,46,22,.92);color:#fff}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.6) 100%)}
 #hover{position:fixed;left:50%;bottom:calc(128px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:14px;color:var(--amber);opacity:0;transition:opacity .15s;z-index:3;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -37,6 +42,9 @@ body{background:#000;color:var(--fog);font-family:var(--ui);overflow:hidden}
 #end .note{font-family:var(--hand);font-size:24px;color:var(--paper);margin-top:20px}
 button{font-family:var(--ui);font-size:16px;cursor:pointer}
 button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+a.go{display:inline-block;text-decoration:none}
+.alt{margin-top:16px;background:transparent;border:0;color:var(--fog);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 10px}
+.alt:hover{color:var(--amber)}
 .go{margin-top:28px;background:var(--amber);color:var(--ink);border:0;padding:12px 28px;border-radius:3px;font-weight:600}
 #book .page{background:var(--paper);color:#23282c;font-family:var(--hand);font-size:24px;line-height:36px;width:min(92vw,460px);padding:36px 34px 28px 54px;border-radius:2px;box-shadow:0 20px 60px #000;background-image:linear-gradient(90deg,transparent 40px,#d98b84 40px,#d98b84 41px,transparent 41px),repeating-linear-gradient(transparent 0 35px,#b9c4cc 35px 36px);transform:rotate(-1.2deg)}
 #book .page p{margin:0}
@@ -50,18 +58,51 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 #pad .keys button:active{background:#0e1113}
 #pad .box.bad{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
-#boxp .wrap{text-align:center}
-#boxp p{max-width:40ch;margin:0 auto 14px;line-height:1.5;font-size:15px}
+#boxp .wrap,#ringp .wrap{text-align:center}
+#boxp p,#ringp p{max-width:40ch;margin:0 auto 14px;line-height:1.5;font-size:15px}
 #boxp svg{display:block;width:min(86vw,360px);height:auto;margin:0 auto;border-radius:6px;box-shadow:0 20px 60px #000;background:#3a2714}
 #boxp .blk{cursor:grab;touch-action:none;transition:transform .16s ease-out;outline:none}
 #boxp .blk:focus-visible rect{stroke:var(--amber);stroke-width:3}
 #boxp .no{animation:nudge .25s}
 @keyframes nudge{25%{transform:translate(-3px,0)}50%{transform:translate(3px,0)}75%{transform:translate(-2px,0)}}
-#boxMsg{min-height:1.5em;margin-top:12px;color:var(--amber);font-size:14px}
+#boxMsg,#ringMsg{min-height:1.5em;margin-top:12px;color:var(--amber);font-size:14px}
 #boxp .row{display:flex;gap:10px;justify-content:center}
 #boxp .row .close{margin:14px 0 0}
-#boxp .close{display:block;margin:16px auto 0;background:transparent;color:var(--fog);border:1px solid var(--fog);padding:8px 20px;border-radius:3px}
+#boxp .close,#ringp .close{display:block;margin:16px auto 0;background:transparent;color:var(--fog);border:1px solid var(--fog);padding:8px 20px;border-radius:3px}
+#ringp svg{display:block;width:min(86vw,340px);height:auto;margin:0 auto;border-radius:50%;box-shadow:0 20px 60px #000}
+#ringp .ring{transform-origin:150px 150px;transition:transform .22s ease-out}
+#ringp .hit{cursor:pointer;outline:none}
+#ringp .hit:focus-visible{stroke:rgba(232,180,90,.35)}
+#filep .sheet{position:relative;width:min(92vw,470px);max-height:76vh;overflow:auto;margin:0 auto;padding:30px 30px 24px;background:#e4d7b4;color:#2c261c;border-radius:2px;box-shadow:0 20px 60px #000;font:15px/1.5 "Courier New",Courier,monospace;text-align:left;background-image:radial-gradient(ellipse at 80% 12%,rgba(120,90,40,.16),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(120,90,40,.14),transparent 50%)}
+#filep h2{margin:0 0 16px;padding-bottom:12px;border-bottom:2px solid #2c261c;font:700 22px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+#filep .no{text-align:center;font-weight:700;font-size:18px;margin:2px 0 16px;padding-bottom:12px;border-bottom:2px solid #2c261c}
+#filep dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;margin:0}
+#filep dt{font-weight:700}
+#filep dd{margin:0;border-bottom:1px dotted #8b7d5c;padding-bottom:3px}
+#filep .blk{background:#15120d;color:#15120d;border-radius:1px;user-select:none}
+#filep .stamp{position:absolute;right:22px;top:20px;border:3px solid #8a2a22;color:#8a2a22;font:700 15px var(--ui);letter-spacing:.14em;text-transform:uppercase;padding:2px 10px;transform:rotate(9deg);opacity:.85}
+#filep .close{display:block;margin:16px auto 0;background:transparent;color:var(--fog);border:1px solid var(--fog);padding:8px 20px;border-radius:3px}
+#filep .wrap{text-align:center}
+#framep .wrap{text-align:center}
+#framep svg#frameSvg{display:block;width:min(92vw,560px,calc((100vh - 230px) * 1.28));height:auto;margin:0 auto;box-shadow:0 20px 60px #000;border-radius:4px}
+#framep .lay{opacity:0;transition:opacity .35s ease;pointer-events:none}
+#framep .lay.in{opacity:1}
+#framep .pz.in{pointer-events:auto;cursor:grab;touch-action:none}
+#framep .pz.drag{cursor:grabbing}
+#framep .pz.locked{cursor:grab}
+#framep svg#frameSvg{touch-action:none}
+#tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:74px;margin:14px auto 0;max-width:min(92vw,560px)}
+#tray button{width:70px;height:70px;padding:5px;background:rgba(20,24,27,.88);border:1px solid #57503f;border-radius:5px;cursor:grab}
+#tray button svg{width:100%;height:100%;display:block;pointer-events:none}
+#tray button.drag{opacity:.35}
+#framep .close{display:block;margin:14px auto 0;background:transparent;color:var(--fog);border:1px solid var(--fog);padding:8px 20px;border-radius:3px}
+#pad .lcd.long{font-size:25px;letter-spacing:.16em;padding-left:.16em}
 #diary .wrap{text-align:center}
+#diary .page.torn{position:relative;margin-left:auto;margin-right:auto}
+#diary .page.torn{padding-left:124px;overflow:hidden;background-image:repeating-linear-gradient(transparent 0 35px,#b9c4cc 35px 36px);background-position:0 30px}
+#diary .stub{position:absolute;left:0;top:0;width:124px;height:100%;pointer-events:none}
+#diary .stub .ink{font-family:var(--hand);font-size:22px;fill:#2b3238}
+#diary .scrap{position:absolute;right:26px;bottom:18px;width:54px;height:40px;background:#d2c7a9 repeating-linear-gradient(transparent 0 12px,#9fabb3 12px 13px);transform:rotate(-14deg);box-shadow:1px 2px 4px rgba(0,0,0,.35);clip-path:polygon(4% 18%,22% 4%,41% 14%,63% 0,82% 12%,100% 34%,90% 58%,97% 82%,74% 100%,52% 88%,30% 98%,10% 84%,0 52%);pointer-events:none}
 #diary .cover{display:flex;align-items:center;justify-content:center;width:min(70vw,280px);height:min(92vw,370px);margin:0 auto;background:#1f3a3d;border:0;border-left:14px solid #142628;border-radius:4px 10px 10px 4px;box-shadow:0 20px 60px #000;color:var(--paper);font-family:var(--hand);font-size:34px}
 #diary .page{background:var(--paper);width:min(92vw,460px);padding:30px 30px 24px 54px;border-radius:2px;box-shadow:0 20px 60px #000;background-image:linear-gradient(90deg,transparent 40px,#d98b84 40px,#d98b84 41px,transparent 41px),repeating-linear-gradient(transparent 0 35px,#b9c4cc 35px 36px);background-position:0 0,0 30px}
 #diary textarea{display:block;width:100%;background:transparent;border:0;resize:none;outline:none;padding:0;font-family:var(--hand);font-size:24px;line-height:36px;color:#23282c}

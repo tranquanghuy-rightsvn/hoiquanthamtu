@@ -1,2 +1,6 @@
 /blog-ga /blog/ 301
 /blog-ga/* /blog/:splat 301
+/game/nhat-ky-cua-vy/man-2/ /game/nhat-ky-cua-vy/ 301
+/game/nhat-ky-cua-vy/man-2 /game/nhat-ky-cua-vy/ 301
+/game/nhat-ky-cua-vy/man-3/ /game/nhat-ky-cua-vy/ 301
+/game/nhat-ky-cua-vy/man-3 /game/nhat-ky-cua-vy/ 301
