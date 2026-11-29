@@ -520,7 +520,7 @@ const vicTex = canvasTex('vicTex', 1024, 320, (g, w, h) => {
 });
 const victims = MB.CreatePlane('victims', {width:1.6, height:0.5}, scene);
 victims.position.set(-0.4,1.72,-2.485); victims.rotation.y = Math.PI; victims.material = texMat('vicM', vicTex, {emissiveColor: C3(0.05,0.05,0.05)}); tag(victims, 'victims', 'Ảnh các nạn nhân');
-const DAY = new Date(2023, 9, 4);   /* the second day; 31/01/2022 was 611 days ago */
+const DAY = new Date(2026, 10, 4);   /* Day 2: 04/11/2026 */
 const calTex = canvasTex('calTex', 256, 352, (g) => {
   g.fillStyle = '#f4f0e4'; g.fillRect(0,0,256,352);
   g.fillStyle = '#b3372f'; g.fillRect(0,0,256,70);
@@ -1074,7 +1074,9 @@ function dropOn(key, at, off){
     S.sheetIn = true; sfx.snap(); return;
   }
   const o = offsetFor(key, at, off);
-  if (Math.abs(o[0]) < SNAP && Math.abs(o[1]) < SNAP) { POS[key] = [0,0]; S.placed[key] = 2; STACK.unshift(key); sfx.snap(); }
+  if (Math.abs(o[0]) < SNAP && Math.abs(o[1]) < SNAP) {
+    POS[key] = [0,0]; S.placed[key] = 2; STACK.unshift(key); sfx.snap();
+  }
   else { POS[key] = o; S.placed[key] = 1; STACK.push(key); sfx.tap(); }
 }
 /* a tap on the frame with empty hands: lift the scrap under the pointer (or the bare sheet) */
@@ -1143,6 +1145,9 @@ async function win(){
   tween(1600, k => { hinge.rotation.y = -1.25 * k; });
   await wait(2600);
   sfx.stat(); say('Ngày 31 tháng 1 năm 2022. Anh quên hết mọi thứ, vậy mà vẫn mò ra được cái ngày đó.', 'Ngài J', true); await nextLine();
+  /* Vỹ's own thoughts as the day ends */
+  say('Mình nhớ ra rồi! Giang chính là bạn gái mình.', null, true); await nextLine();
+  say('Bức ảnh trên tường chính là kỉ niệm chuyến du lịch Đà Nẵng của 2 đứa.', null, true); await nextLine();
   sub.textContent = '';
   $('fade').style.opacity = '1';
   await wait(2400);

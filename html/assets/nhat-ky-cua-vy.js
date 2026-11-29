@@ -196,7 +196,7 @@ bin.position.set(2.65,0.2,1.9); bin.material = mDark; tag(bin, 'bin', 'Thùng r�
 tag(box('oneway', 2.2,1.0,0.02, 0.7,1.6,-2.49, mGlass, false), 'oneway', 'Tấm kính tối màu');
 tag(box('speaker', 0.3,0.2,0.2, -2.8,2.8,2.3, mDark, false), 'speaker', 'Loa');
 box('calBack', 0.02,0.52,0.38, 2.99,1.6,-0.6, mPaper, false).isPickable = false;
-const TODAY = new Date(2023, 9, 3);   /* the story's first day; fixed */
+const TODAY = new Date(2026, 10, 3);   /* Day 1 is 03/11/2026; each day after adds one */
 const WEEKDAY = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][TODAY.getDay()];
 const calTex = new BABYLON.DynamicTexture('calTex', {width:256, height:352}, scene, true);
 (function(){

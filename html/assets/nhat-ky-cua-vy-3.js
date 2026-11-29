@@ -471,7 +471,7 @@ mXray.diffuseTexture = xrayTex; mXray.emissiveTexture = xrayTex; mXray.disableLi
 deco(box('lbBox', 0.05,0.74,0.62, 2.975,1.6,-0.4, mSteel, false));
 const xray = MB.CreatePlane('xray', {width:0.52, height:0.65}, scene);
 xray.position.set(2.948,1.6,-0.4); xray.rotation.y = Math.PI/2; xray.material = mXray; tag(xray, 'xray', 'Phim chụp');
-const TOMORROW = new Date(2023, 9, 5);   /* 612 days after 31/01/2022 */
+const TOMORROW = new Date(2026, 10, 5);   /* Day 3: 05/11/2026 */
 const WEEKDAY = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][TOMORROW.getDay()];
 const calTex = canvasTex('calTex', 256, 352, (g) => {
   g.fillStyle = '#f4f0e4'; g.fillRect(0,0,256,352);
@@ -1234,7 +1234,9 @@ async function win(){
   say('Chìa khóa vừa khít. Cánh cửa mở ra.');
   await wait(4000);
   const lines = [
-    'Mở được rồi à. Nhanh hơn hôm qua đấy, thanh tra.'
+    'Mở được rồi à. Nhanh hơn hôm qua đấy, thanh tra.',
+    'Ngươi cảm thấy thế nào khi tự tay đập nát món quà mà cô người yêu tặng?',
+    'Hãy nhớ rằng kí ức và kỉ niệm là những thứ người ta dễ lãng quên nhất, haha.'
   ];
   for (const l of lines) { sfx.stat(); say(l, 'Ngài J', true); await nextLine(); }
   sub.textContent = '';
