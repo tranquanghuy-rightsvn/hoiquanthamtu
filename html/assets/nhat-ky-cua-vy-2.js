@@ -1146,8 +1146,7 @@ async function win(){
   await wait(2600);
   sfx.stat(); say('Ngày 31 tháng 1 năm 2022. Anh quên hết mọi thứ, vậy mà vẫn mò ra được cái ngày đó.', 'Ngài J', true); await nextLine();
   /* Vỹ's own thoughts as the day ends */
-  say('Mình nhớ ra rồi! Giang chính là bạn gái mình.', null, true); await nextLine();
-  say('Bức ảnh trên tường chính là kỉ niệm chuyến du lịch Đà Nẵng của 2 đứa.', null, true); await nextLine();
+  say('Giang là ai, tại sao mình thấy cái tên này rất thân quen?', null, true); await nextLine();
   sub.textContent = '';
   $('fade').style.opacity = '1';
   await wait(2400);

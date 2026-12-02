@@ -98,7 +98,6 @@
 
 <div id="end" class="modal" hidden>
   <p>Cuối hành lang là một chiếc giường. Cơn buồn ngủ ập đến.</p>
-  <p class="note">Số hiệu 0371. Kẻ tên J đã bắn mình. Phải nhớ.</p>
   <button class="go" id="again" data-room="2">Tiếp tục</button>
 </div>
 </template>
@@ -134,7 +133,6 @@
 
 <div id="end" class="modal" hidden>
   <p>Hành lang lại dẫn về một chiếc giường. Mắt bạn díp lại.</p>
-  <p class="note">Tấm ảnh bị xé. 31-01-2022. Phải nhớ.</p>
   <button class="go" id="again" data-room="3">Tiếp tục</button>
 </div>
 </template>
@@ -187,13 +185,14 @@
 
 <div id="end" class="modal" hidden>
   <p>Hành lang lại dẫn về một chiếc giường. Mắt bạn díp lại.</p>
-  <p class="note">Trang sổ bị xé. Chiếc radio. Phải nhớ.</p>
+  <p class="note">Mình nhớ ra rồi, Giang là bạn gái của mình, bây giờ cô ấy đang ở đâu?</p>
   <a class="go" href="/game/" data-reset>Về sảnh game</a>
 </div>
 </template>
 
 <div id="err" hidden>Không tải được engine 3D. Hãy kiểm tra kết nối mạng rồi tải lại trang.</div>
 
+<script src="/assets/qc.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/babylonjs@7.0.0/babylon.js"></script>
 <script>
 /* One game, three rooms in a row. The page remembers (for this tab) which room the player has reached,
@@ -212,8 +211,10 @@
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
     try { sessionStorage.setItem(KEY, b.getAttribute('data-room')); } catch (x) {}
-    document.getElementById('fade').style.opacity = '1';
-    location.reload();
+    function next(){ document.getElementById('fade').style.opacity = '1'; location.reload(); }
+    /* Between Day 2 and Day 3: the Shopee ad (assets/qc.js); Day 3 starts once it is closed */
+    if (n === 2 && window.hqQC) window.hqQC.show('Click để ủng hộ đội ngũ HQTT', 'nhat-ky-cua-vy', next);
+    else next();
   }, true);
   var s = document.createElement('script'); s.src = SCRIPTS[n - 1]; document.body.appendChild(s);
 })();

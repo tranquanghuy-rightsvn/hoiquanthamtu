@@ -1,5 +1,6 @@
 /* Popup quảng cáo ủng hộ HQTT (link tiếp thị Shopee, ảnh mô hình Gundam).
-   window.hqQC.show(text) để mở từ game; text là dòng năn nỉ, bỏ trống thì dùng câu mặc định.
+   window.hqQC.show(text, from, onClose) để mở từ game; text là dòng năn nỉ, bỏ trống thì dùng câu mặc định;
+   onClose (không bắt buộc) chạy một lần sau khi popup đóng.
    Tự gắn sẵn:
    - Trang đọc truyện (/truyen/...): hiện sau 30 giây người đọc ở lại trang (chỉ đếm lúc tab đang mở).
    Khối Donate trên trang chủ không dùng popup: ảnh + nút mua hàng viết thẳng trong index.html với data-qc-go. */
@@ -11,6 +12,7 @@
   var DEFAULT_TEXT = 'Click để ủng hộ đội ngũ HQTT';
   var box = null;
   var lastFocus = null;
+  var closed = null;
 
   function build() {
     box = document.createElement('div');
@@ -38,12 +40,13 @@
     });
   }
 
-  function show(text, from) {
+  function show(text, from, onClose) {
     if (!document.body) return;
     if (!box) build();
     if (!box.hidden) return;
     box.querySelector('.qc-plea').textContent = text || DEFAULT_TEXT;
     box.dataset.from = from || '';
+    closed = onClose || null;
     lastFocus = document.activeElement;
     box.hidden = false;
     document.documentElement.classList.add('qc-open');
@@ -56,14 +59,18 @@
     box.hidden = true;
     document.documentElement.classList.remove('qc-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+    var done = closed;
+    closed = null;
+    if (done) done();
   }
 
-  /* Chuyển sang Shopee bằng JS (không dùng thẻ <a>), mở tab mới. */
+  /* Chuyển sang Shopee bằng JS (không dùng thẻ <a>), mở tab mới. Trả về false nếu trình duyệt chặn tab mới và phải mở ngay tab này. */
   function go(from) {
     if (typeof window.gtag === 'function') window.gtag('event', 'qc_click', { qc_from: from || '' });
     var w = window.open(LINK, '_blank');
     if (w) w.opener = null;
     else location.href = LINK;
+    return !!w;
   }
 
   /* Mọi phần tử có data-qc-go (trong popup hoặc viết sẵn trong trang) đều chuyển sang Shopee khi bấm. */
@@ -71,8 +78,8 @@
     var t = e.target.closest('[data-qc-go]');
     if (!t) return;
     var inPopup = box && box.contains(t);
-    go(inPopup ? box.dataset.from : t.getAttribute('data-qc-go'));
-    if (inPopup) window.setTimeout(hide, 300);
+    var newTab = go(inPopup ? box.dataset.from : t.getAttribute('data-qc-go'));
+    if (inPopup && newTab) window.setTimeout(hide, 300);
   });
 
   window.hqQC = { show: show, hide: hide, go: go };

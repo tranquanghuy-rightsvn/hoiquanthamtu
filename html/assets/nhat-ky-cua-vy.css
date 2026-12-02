@@ -138,3 +138,158 @@ a.go{display:inline-block;text-decoration:none}
   #sub{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   #hover{bottom:calc(168px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Shopee ad popup between Day 2 and Day 3 (assets/qc.js), same look as in site.css */
+.qc-overlay {
+  color-scheme: light;
+  --ink: #101c2b;
+  --paper: #f4efe3;
+  --gold: #e7b74b;
+  --muted: #6b7684;
+  --line: rgba(16,28,43,.16);
+  --red: #b54338;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(11, 20, 32, .72);
+  backdrop-filter: blur(3px);
+  animation: qc-fade .25s ease;
+}
+
+.qc-overlay[hidden] {
+  display: none;
+}
+
+.qc-card {
+  position: relative;
+  width: min(100%, 380px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--gold);
+  padding: 18px 18px 14px;
+  text-align: center;
+  font-family: "Be Vietnam Pro", sans-serif;
+  animation: qc-pop .3s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+.qc-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qc-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.qc-tag {
+  margin: 0 0 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+}
+
+.qc-media {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.qc-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform .3s;
+}
+
+.qc-media:hover img {
+  transform: scale(1.03);
+}
+
+.qc-plea {
+  margin: 14px 0 4px;
+  font: 700 21px/1.25 "Be Vietnam Pro", sans-serif;
+  color: var(--red);
+}
+
+.qc-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #535d65;
+}
+
+.qc-btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  background: var(--red);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 18px;
+  font-weight: 700;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: .2s;
+}
+
+.qc-btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.qc-btn span {
+  margin-left: 8px;
+}
+
+.qc-skip {
+  margin-top: 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 12px "Be Vietnam Pro", sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes qc-fade {
+  from { opacity: 0; }
+}
+
+@keyframes qc-pop {
+  from { opacity: 0; transform: scale(.9) translateY(12px); }
+}
+
+@media (max-height: 640px) {
+  .qc-media img {
+    aspect-ratio: 4 / 3;
+  }
+}
