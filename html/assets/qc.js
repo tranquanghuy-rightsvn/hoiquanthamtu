@@ -3,7 +3,7 @@
    onClose (không bắt buộc) chạy một lần sau khi popup đóng.
    Tự gắn sẵn:
    - Trang đọc truyện (/truyen/...): hiện sau 30 giây người đọc ở lại trang (chỉ đếm lúc tab đang mở).
-   Khối Donate trên trang chủ không dùng popup: ảnh + nút mua hàng viết thẳng trong index.html với data-qc-go. */
+   Khối Donate trên trang chủ dùng mã VietQR viết thẳng trong index.html, không dùng file này. */
 (function () {
   'use strict';
 
