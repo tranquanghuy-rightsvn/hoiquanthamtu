@@ -28,7 +28,7 @@ html/
 ├── truyen/                    Nội dung truyện, gồm mục lục và từng chương
 ├── blog/                   Nhật ký của Gà, đọc trọn trong danh sách
 ├── ve-chung-toi/
-├── cua-hang/                  Cửa hàng (sắp mở)
+├── cua-hang/                  Cửa hàng: 3 quầy boardgame, sách, phụ kiện
 ├── video/                     Video (sắp ra mắt)
 └── assets/
 ```
@@ -95,3 +95,4 @@ duyệt — tất cả lưu trong `localStorage`.
 
 - 3 quầy: `/cua-hang/boardgame/`, `/cua-hang/sach/`, `/cua-hang/phu-kien-trinh-tham/`. Trang `/cua-hang/` hiện tối đa 6 sản phẩm nổi bật mỗi quầy; quầy chưa có hàng hiện "Sắp có sản phẩm".
 - Sản phẩm vẫn ở `/cua-hang/<tên-sản-phẩm>/` (breadcrumb có thêm cấp quầy). Thêm sản phẩm mới: tạo trang sản phẩm, chép thẻ `.shop-card` vào quầy tương ứng ở `/cua-hang/` và trang quầy, thêm link mua vào `LINKS` trong `assets/shop.js`, cập nhật số sản phẩm trong menu dropdown "Cửa hàng".
+- Link mua của mọi sản phẩm nằm trong `LINKS` của `assets/shop.js`, khóa trùng tên thư mục `/cua-hang/<khóa>/` (5 boardgame cũ đi qua `CARD_KEY`). Bấm thẻ hoặc "Xem chi tiết" mở Shopee, "Xem giới thiệu" mở trang chi tiết. Ngày 06/12/2026 thêm 16 món có trang chi tiết: 12 món lấy ảnh, giá, thông tin từ chính trang Shopee affiliate; 4 boardgame (Conan – Hồi Kết, Hanamikoji, Secret Hitler, Betrayal) lấy ảnh từ nguồn khác và chưa ghi giá vì Shopee chặn truy cập lúc lấy dữ liệu.

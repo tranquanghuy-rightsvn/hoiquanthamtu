@@ -49,7 +49,23 @@
     mysterium: 'https://s.shopee.vn/3g4oUhUe3g',
     deception: 'https://s.shopee.vn/5VWQxxfTT0',
     'trace-thu-toi': 'https://s.shopee.vn/4B155nbUtm',
-    'trace-khoi-nguon': 'https://s.shopee.vn/3qOEgvrxar'
+    'trace-khoi-nguon': 'https://s.shopee.vn/3qOEgvrxar',
+    'hop-mu-conan-kaito-kid': 'https://s.shopee.vn/8Krb6nhkZQ',
+    'figure-conan-truot-van': 'https://s.shopee.vn/gS9ykFLy4',
+    'mo-hinh-phan-dien-conan': 'https://s.shopee.vn/8VB1JDiTvY',
+    'moc-khoa-sherlock-holmes': 'https://s.shopee.vn/7pvKWEaYpF',
+    'ao-conan-haibara-paint': 'https://s.shopee.vn/3VmLM6AUGS',
+    'ao-conan-kudo-shinichi': 'https://s.shopee.vn/1gKhAoZer3',
+    'ao-bong-da-unio': 'https://s.shopee.vn/3VmLM8DFoJ',
+    'sach-nhap-vai-tham-tu': 'https://s.shopee.vn/9fMyhfNluz',
+    'truyen-conan-vs-to-chuc-ao-den': 'https://s.shopee.vn/BVtOG17qL',
+    'sherlock-holmes-tron-bo': 'https://s.shopee.vn/6fjN8HT8td',
+    'mideer-catch-the-culprit': 'https://s.shopee.vn/W8jmJJUiE',
+    'conan-hoi-ket': 'https://s.shopee.vn/1CTCBwjSU',
+    hanamikoji: 'https://s.shopee.vn/2qWeZR2jkL',
+    'secret-hitler': 'https://s.shopee.vn/8Krb7dwySw',
+    'betrayal-at-house-on-the-hill': 'https://s.shopee.vn/7fbuKTRrQ6',
+    'khoa-khong-minh': 'https://s.shopee.vn/AUw5hs7teB'
   };
 
   /* Thẻ boardgame ở trang Cửa hàng và quầy Boardgame: bấm thẻ ("Xem chi tiết") đi thẳng tới Shopee;
@@ -72,7 +88,7 @@
     var card = e.target.closest('a.shop-card, a.shop-card-main, a[data-shopee]');
     if (card) {
       var slug = (card.getAttribute('href') || '').split('/')[2];
-      var link = LINKS[CARD_KEY[slug]];
+      var link = LINKS[CARD_KEY[slug] || slug];
       if (link) {
         e.preventDefault();
         open(link);
