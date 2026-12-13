@@ -1,6 +1,6 @@
 /* Popup quảng cáo ủng hộ HQTT (link tiếp thị Shopee, ảnh mô hình Gundam).
    window.hqQC.show(text, from, onClose) để mở từ game; text là dòng năn nỉ, bỏ trống thì dùng câu mặc định;
-   onClose (không bắt buộc) chạy một lần sau khi popup đóng.
+   onClose (không bắt buộc) chạy một lần sau khi popup đóng; popup chỉ đóng sau khi người đọc bấm sang Shopee.
    Tự gắn sẵn:
    - Trang đọc truyện (/truyen/...): hiện sau 30 giây người đọc ở lại trang (chỉ đếm lúc tab đang mở).
    Khối Donate trên trang chủ dùng mã VietQR viết thẳng trong index.html, không dùng file này. */
@@ -14,29 +14,32 @@
   var lastFocus = null;
   var closed = null;
 
+  /* Giống banner của trangsaotruyen: không có nút ×, không có "Để lần sau", bấm ra ngoài hay Esc
+     cũng không đóng. Người đọc chỉ thoát được bằng cách bấm ảnh hoặc nút, tức là mở Shopee.
+     Ảnh và nút là thẻ <a target="_blank"> thật (không dùng window.open) nên không bị trình duyệt
+     chặn popup, và Shopee ghi nhận đây là lượt bấm thật của người dùng. */
   function build() {
     box = document.createElement('div');
     box.className = 'qc-overlay';
     box.hidden = true;
+    var a = 'href="' + LINK + '" target="_blank" rel="nofollow sponsored noopener noreferrer" data-qc-ad';
     box.innerHTML =
       '<div class="qc-card" role="dialog" aria-modal="true" aria-labelledby="qc-title">' +
-        '<button type="button" class="qc-close" data-qc-close aria-label="Đóng quảng cáo">&times;</button>' +
         '<p class="qc-tag">Quảng cáo</p>' +
-        '<button type="button" class="qc-media" data-qc-go aria-label="Xem mô hình Gundam trên Shopee">' +
+        '<a class="qc-media" ' + a + ' aria-label="Xem mô hình Gundam trên Shopee">' +
           '<img src="' + IMG + '" width="600" height="600" alt="Mô hình Gundam HG Strike Freedom" loading="lazy">' +
-        '</button>' +
+        '</a>' +
         '<p class="qc-plea" id="qc-title"></p>' +
         '<p class="qc-sub">Mỗi lượt bấm giúp Gà và Hiraku có thêm thời gian viết vụ án mới. Cảm ơn bạn rất nhiều!</p>' +
-        '<button type="button" class="qc-btn" data-qc-go>Xem mô hình Gundam <span>&rarr;</span></button>' +
-        '<button type="button" class="qc-skip" data-qc-close>Để lần sau</button>' +
+        '<a class="qc-btn" ' + a + '>Xem mô hình Gundam <span>&rarr;</span></a>' +
       '</div>';
     document.body.appendChild(box);
 
     box.addEventListener('click', function (e) {
-      if (e.target === box || e.target.closest('[data-qc-close]')) return hide();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && box && !box.hidden) hide();
+      if (!e.target.closest('[data-qc-ad]')) return;
+      if (typeof window.gtag === 'function') window.gtag('event', 'qc_click', { qc_from: box.dataset.from || '' });
+      /* Để trình duyệt mở tab Shopee xong rồi mới đóng popup */
+      window.setTimeout(hide, 300);
     });
   }
 
@@ -50,7 +53,7 @@
     lastFocus = document.activeElement;
     box.hidden = false;
     document.documentElement.classList.add('qc-open');
-    box.querySelector('.qc-close').focus();
+    box.querySelector('.qc-btn').focus();
     if (typeof window.gtag === 'function') window.gtag('event', 'qc_show', { qc_from: from || '' });
   }
 
@@ -64,7 +67,7 @@
     if (done) done();
   }
 
-  /* Chuyển sang Shopee bằng JS (không dùng thẻ <a>), mở tab mới. Trả về false nếu trình duyệt chặn tab mới và phải mở ngay tab này. */
+  /* Chuyển sang Shopee bằng JS, mở tab mới (dành cho phần tử data-qc-go viết sẵn trong trang). */
   function go(from) {
     if (typeof window.gtag === 'function') window.gtag('event', 'qc_click', { qc_from: from || '' });
     var w = window.open(LINK, '_blank');
@@ -73,13 +76,9 @@
     return !!w;
   }
 
-  /* Mọi phần tử có data-qc-go (trong popup hoặc viết sẵn trong trang) đều chuyển sang Shopee khi bấm. */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-qc-go]');
-    if (!t) return;
-    var inPopup = box && box.contains(t);
-    var newTab = go(inPopup ? box.dataset.from : t.getAttribute('data-qc-go'));
-    if (inPopup && newTab) window.setTimeout(hide, 300);
+    if (t) go(t.getAttribute('data-qc-go'));
   });
 
   window.hqQC = { show: show, hide: hide, go: go };

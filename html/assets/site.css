@@ -3258,26 +3258,6 @@ html.qc-open {
   animation: qc-pop .3s cubic-bezier(.2, 1.4, .4, 1);
 }
 
-.qc-close {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.qc-close:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
 
 .qc-tag {
   margin: 0 0 10px;
@@ -3350,15 +3330,6 @@ html.qc-open {
   margin-left: 8px;
 }
 
-.qc-skip {
-  margin-top: 12px;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: 500 12px "Be Vietnam Pro", sans-serif;
-  text-decoration: underline;
-  cursor: pointer;
-}
 
 @keyframes qc-fade {
   from { opacity: 0; }
