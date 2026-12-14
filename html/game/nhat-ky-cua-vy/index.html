@@ -213,7 +213,7 @@
     try { sessionStorage.setItem(KEY, b.getAttribute('data-room')); } catch (x) {}
     function next(){ document.getElementById('fade').style.opacity = '1'; location.reload(); }
     /* Between Day 2 and Day 3: the Shopee ad (assets/qc.js); Day 3 starts once it is closed */
-    if (n === 2 && window.hqQC) window.hqQC.show('Click để ủng hộ đội ngũ HQTT', 'nhat-ky-cua-vy', next);
+    if (n === 2 && window.hqQC) window.hqQC.once('Click để ủng hộ đội ngũ HQTT', 'nhat-ky-cua-vy', next);
     else next();
   }, true);
   var s = document.createElement('script'); s.src = SCRIPTS[n - 1]; document.body.appendChild(s);

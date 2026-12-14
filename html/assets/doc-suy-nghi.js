@@ -176,6 +176,10 @@
       els.flip.classList.remove('is-thinking');
       els.again.hidden = false;
       els.share.hidden = false;
+      /* Kết thúc game: để người chơi xem kết quả vài giây rồi mới hiện popup ủng hộ HQTT (assets/qc.js). */
+      state.timer = setTimeout(function () {
+        if (window.hqQC) window.hqQC.once('Click để ủng hộ đội ngũ HQTT', 'doc-suy-nghi');
+      }, 4000);
       if (!card) {
         title.textContent = 'Hình như có nhầm lẫn';
         note.textContent = 'Không có lá bài nào khớp với các câu trả lời của bạn. Chơi lại và kiểm tra kỹ từng danh sách nhé.';

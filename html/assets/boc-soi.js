@@ -707,7 +707,7 @@
     if (e.target.closest('[data-again]')) return showSetup('Làm lại ' + level().name.toLowerCase() + ' chứ? Cậu muốn đi trước hay sau?');
     if (e.target.closest('[data-next-level]')) {
       /* Sang vòng 3: hiện popup ủng hộ HQTT (assets/qc.js). */
-      if (state.level === 2 && window.hqQC) window.hqQC.show('Click để ủng hộ đội ngũ HQTT', 'boc-soi');
+      if (state.level === 2 && window.hqQC) window.hqQC.once('Click để ủng hộ đội ngũ HQTT', 'boc-soi');
       return setLevel(state.level + 1);
     }
   });

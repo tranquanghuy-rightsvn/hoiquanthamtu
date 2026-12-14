@@ -1,6 +1,8 @@
 /* Popup quảng cáo ủng hộ HQTT (link tiếp thị Shopee, ảnh mô hình Gundam).
    window.hqQC.show(text, from, onClose) để mở từ game; text là dòng năn nỉ, bỏ trống thì dùng câu mặc định;
    onClose (không bắt buộc) chạy một lần sau khi popup đóng; popup chỉ đóng sau khi người đọc bấm sang Shopee.
+   window.hqQC.once(text, from, onClose) dùng cho game: mỗi game (from) chỉ hiện 1 lần trong một phiên truy cập;
+   đã hiện rồi thì bỏ qua popup và chạy onClose ngay.
    Tự gắn sẵn:
    - Trang đọc truyện (/truyen/...): hiện sau 30 giây người đọc ở lại trang (chỉ đếm lúc tab đang mở).
    Khối Donate trên trang chủ dùng mã VietQR viết thẳng trong index.html, không dùng file này. */
@@ -57,6 +59,20 @@
     if (typeof window.gtag === 'function') window.gtag('event', 'qc_show', { qc_from: from || '' });
   }
 
+  var seen = {};
+  function once(text, from, onClose) {
+    var key = 'hqtt-qc-' + from;
+    var done = seen[key];
+    try { done = done || sessionStorage.getItem(key) === '1'; } catch (e) {}
+    if (done) {
+      if (onClose) onClose();
+      return;
+    }
+    seen[key] = true;
+    try { sessionStorage.setItem(key, '1'); } catch (e) {}
+    show(text, from, onClose);
+  }
+
   function hide() {
     if (!box || box.hidden) return;
     box.hidden = true;
@@ -81,7 +97,7 @@
     if (t) go(t.getAttribute('data-qc-go'));
   });
 
-  window.hqQC = { show: show, hide: hide, go: go };
+  window.hqQC = { show: show, once: once, hide: hide, go: go };
 
   function init() {
     var path = location.pathname;
