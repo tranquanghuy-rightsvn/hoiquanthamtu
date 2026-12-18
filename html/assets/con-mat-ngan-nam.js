@@ -271,7 +271,7 @@
     /* Kết thúc game: để người chơi xem kết quả vài giây rồi mới hiện popup ủng hộ HQTT (assets/qc.js). */
     state.timers.push(setTimeout(function () {
       if (window.hqQC) window.hqQC.once('Click để ủng hộ đội ngũ HQTT', 'con-mat-ngan-nam');
-    }, 4000));
+    }, 2000));
   }
 
   /* Đếm ngược 10 giây trên bảng số; mỗi giây con số nhảy lên một nhịp, hết giờ thì sang bước đọc. */

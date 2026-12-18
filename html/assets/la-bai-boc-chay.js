@@ -568,7 +568,7 @@
     await wait(1800);
     await reveal();
     /* Kết thúc game: để người chơi xem kết quả vài giây rồi mới hiện popup ủng hộ HQTT (assets/qc.js). */
-    await wait(3000);
+    await wait(2000);
     if (window.hqQC) window.hqQC.once('Click để ủng hộ đội ngũ HQTT', 'la-bai-boc-chay');
   });
 
