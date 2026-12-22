@@ -1,4 +1,4 @@
-/* Popup quảng cáo ủng hộ HQTT (link tiếp thị Shopee, ảnh mô hình Gundam).
+/* Popup quảng cáo ủng hộ HQTT (link tiếp thị Shopee, ảnh boardgame Crazy Sherlock).
    window.hqQC.show(text, from, onClose) để mở từ game; text là dòng năn nỉ, bỏ trống thì dùng câu mặc định;
    onClose (không bắt buộc) chạy một lần sau khi popup đóng; popup chỉ đóng sau khi người đọc bấm sang Shopee.
    window.hqQC.once(text, from, onClose) dùng cho game: mỗi game (from) chỉ hiện 1 lần trong một phiên truy cập;
@@ -9,8 +9,8 @@
 (function () {
   'use strict';
 
-  var LINK = 'https://s.shopee.vn/1W0TPIfdNj';
-  var IMG = '/assets/qc/gundam.webp';
+  var LINK = 'https://s.shopee.vn/9KjBEwM2b4';
+  var IMG = '/assets/cua-hang/crazy-sherlock/1.webp';
   var DEFAULT_TEXT = 'Click để ủng hộ đội ngũ HQTT';
   var box = null;
   var lastFocus = null;
@@ -28,12 +28,12 @@
     box.innerHTML =
       '<div class="qc-card" role="dialog" aria-modal="true" aria-labelledby="qc-title">' +
         '<p class="qc-tag">Quảng cáo</p>' +
-        '<a class="qc-media" ' + a + ' aria-label="Xem mô hình Gundam trên Shopee">' +
-          '<img src="' + IMG + '" width="600" height="600" alt="Mô hình Gundam HG Strike Freedom" loading="lazy">' +
+        '<a class="qc-media" ' + a + ' aria-label="Xem boardgame Crazy Sherlock trên Shopee">' +
+          '<img src="' + IMG + '" width="900" height="900" alt="Hộp game Crazy Sherlock" loading="lazy">' +
         '</a>' +
         '<p class="qc-plea" id="qc-title"></p>' +
         '<p class="qc-sub">Mỗi lượt bấm giúp Gà và Hiraku có thêm thời gian viết vụ án mới. Cảm ơn bạn rất nhiều!</p>' +
-        '<a class="qc-btn" ' + a + '>Xem mô hình Gundam <span>&rarr;</span></a>' +
+        '<a class="qc-btn" ' + a + '>Xem Crazy Sherlock <span>&rarr;</span></a>' +
       '</div>';
     document.body.appendChild(box);
 
