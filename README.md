@@ -51,7 +51,7 @@ html/
 | `nhat-ky-cua-vy.js`, `nhat-ky-cua-vy.css` | Game Nhật Ký Của Vỹ ở `/game/nhat-ky-cua-vy/`: một game ba phòng chơi nối tiếp, căn phòng 3D bằng Babylon.js (tải từ CDN jsdelivr), trang toàn màn hình không dùng header chung, chỉ có nút về sảnh game. `nhat-ky-cua-vy.js` là phòng thẩm vấn. Trang nhớ phòng đang chơi trong `sessionStorage` (`nkv-room`), lấy giao diện riêng của phòng đó từ `<template id="roomN">` rồi nạp script của phòng; hết phòng thì lưu phòng kế tiếp và tải lại trang |
 | `nhat-ky-cua-vy-2.js` | Phòng thứ hai của Nhật Ký Của Vỹ (phòng điều tra, ghép ảnh bị xé lên khung để ra mật mã). Ảnh trong khung là `nhat-ky-cua-vy-anh-bien.jpg` |
 | `nhat-ky-cua-vy-3.js` | Phòng thứ ba của Nhật Ký Của Vỹ (phòng bệnh án) |
-| `/game/nghia-trang-so-9/` | Game Nghĩa Trang Số 9 (Three.js, trang toàn màn hình). Mọi file của game nằm gọn trong thư mục này, không nằm ở `assets/`; `luat.js` (luật sinh ván) và `ten.js` (che bí danh bậy) được API dùng chung. Ảnh bìa: `assets/nghia-trang-cover.jpg` |
+| `/game/nghia-trang-so-9/` | Game Nghĩa Trang Số 9 (Three.js, trang toàn màn hình). Mọi file của game nằm gọn trong thư mục này, không nằm ở `assets/`. Ảnh bìa: `assets/nghia-trang-cover.jpg` |
 | `con-mat-ngan-nam.js` | Game Con Mắt Ngàn Năm: bảng 100 số kèm ký tự cổ, con mắt đoán ký tự |
 | `tim-thoi-vang-gia.js` | Game Tìm Thỏi Vàng Giả: kéo thả thỏi vàng lên cân, máy không chọn trước thỏi giả; mỗi vòng 3 lượt theo 3 kịch bản cân cố định, xáo thứ tự |
 | `share.js` | Nút chia sẻ Facebook và copy link ở cuối các game (ảnh con mắt ở `assets/mat/`) |
@@ -91,12 +91,6 @@ duyệt — tất cả lưu trong `localStorage`.
 - Mật khẩu băm PBKDF2-SHA256 có salt; phiên đăng nhập là cookie HttpOnly, D1 chỉ lưu SHA-256 của token; sai mật khẩu 8 lần trong 15 phút thì bị chặn tạm.
 - Chạy thử trên máy: `cd api && npm install && npm run migrate:local && npm run dev`, mở `http://127.0.0.1:8787`.
 - Deploy: đăng nhập wrangler bằng tài khoản Cloudflare đang giữ tên miền, rồi `npm run deploy` và `npm run migrate:remote` trong `api/`.
-
-## Xếp hạng Nghĩa Trang Số 9
-
-- API ở `api/src/nghia-trang.js` (`/api/nghia-trang/van|vao|goi|dao|mo|bang`), bảng D1 trong `api/migrations/0003_nghia_trang.sql`. Máy chủ phát ván không kèm đáp án, tự bấm giờ và chấm; mỗi gợi ý cộng 1 phút, thắng dưới 1 phút không lên bảng.
-- Chưa deploy API thì game vẫn chơi được, chỉ không có bảng xếp hạng.
-- Bật xếp hạng: trong `api/` chạy `npm install`, `npm run migrate:remote` rồi `npm run deploy` (cần Node 22 trở lên, đăng nhập wrangler bằng tài khoản Cloudflare giữ tên miền). Sửa `luat.js` hoặc `ten.js` thì phải deploy lại API.
 
 ## Cửa hàng
 
