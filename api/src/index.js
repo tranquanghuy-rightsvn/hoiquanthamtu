@@ -1,6 +1,8 @@
 /* API tài khoản của Hội Quán Thám Tử: đăng ký, đăng nhập, đăng xuất, trang cá nhân.
    Chạy trên Cloudflare Workers, dữ liệu ở D1. Chỉ phục vụ đường dẫn /api/*. */
 
+import { nghiaTrang } from './nghia-trang.js';
+
 const COOKIE = 'hq_session';
 const SESSION_DAYS = 30;
 const PBKDF2_ITERATIONS = 100000; // giới hạn tối đa của PBKDF2 trên Workers
@@ -32,6 +34,8 @@ export default {
         case 'POST /api/password': return await changePassword(request, env);
         case 'POST /api/story': return await submitStory(request, env);
       }
+      const game = url.pathname.match(/^\/api\/nghia-trang\/([a-z]+)$/);
+      if (game) return await nghiaTrang(request, env, game[1], json);
       const avatar = url.pathname.match(/^\/api\/avatar\/(\d+)$/);
       if (request.method === 'GET' && avatar) return await getAvatar(env, Number(avatar[1]));
       return json({ error: 'Không tìm thấy.' }, 404);
